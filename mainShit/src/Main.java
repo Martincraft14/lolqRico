@@ -12,12 +12,12 @@ public class Main {
     public static void main(String[] args) throws IOException, InterruptedException, AWTException {
         String referencia = LlamadaHTTP();
         inicializarTray();
-        int pinga = 0;
+
         if(referencia == null){
             System.out.println("Algo salio mal, avisen a el programador jefe, puta puta puta puta MADRE MARGE,,,,,,, SI VES ESTO ALGO SALIO MAL, PD: RAMON ENVIAME UNA FOTO DE TUS PIES UWU");
             return;
         }
-        while(pinga <= 4){
+        while(true){
 
             Thread.sleep(1 * 60 * 1000);
 
@@ -29,7 +29,6 @@ public class Main {
             }else{
                 System.out.println("nada cambio");
             }
-            pinga++;
         }
 
 
@@ -41,8 +40,7 @@ public class Main {
 
     public static String LlamadaHTTP() throws IOException {
 
-        //URL url = new URL ("https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm");
-        URL url = new URL ("http://localhost:8000/test.html");
+        URL url = new URL ("https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
         connection.setRequestMethod("HEAD");
@@ -64,8 +62,6 @@ public class Main {
             return;
         }
 
-        // Icono generado por código (16x16, un cuadrado azul).
-        // Si prefieres un .png, usa ImageIO.read(new File("icono.png"))
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = img.createGraphics();
         g.setColor(Color.BLUE);
@@ -82,7 +78,6 @@ public class Main {
         if (trayIcon != null) {
             trayIcon.displayMessage("¡Página actualizada!", mensaje, TrayIcon.MessageType.INFO);
         } else {
-            // Fallback por si el tray no está disponible
             System.out.println("[NOTIFICACIÓN] " + mensaje);
         }
     }
