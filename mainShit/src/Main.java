@@ -41,8 +41,8 @@ public class Main {
 
     public static String LlamadaHTTP() throws IOException {
 
-        URL url = new URL ("https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm");
-
+        //URL url = new URL ("https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm");
+        URL url = new URL ("http://localhost:8000/test");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
         connection.setRequestMethod("HEAD");
